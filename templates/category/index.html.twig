@@ -1,0 +1,31 @@
+<h1>Liste des catégories</h1>
+
+{% if categories is not empty %}
+    <table border="1" cellspacing="0" cellpadding="8">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nom de la catégorie</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for category in categories %}
+                <tr>
+                    <td>{{ category.id }}</td>
+                    <td>{{ category.name }}</td>
+                    <td>
+                        <a href="{{ path('category_books', {'id': category.id}) }}">Voir les livres</a>
+                    
+                    <a href="{{ path('category_delete', {'id': category.id}) }}"
+                           onclick="return confirm('Supprimer cette catégorie ?')">
+                            Supprimer
+                    </a>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p><em>Aucune catégorie disponible.</em></p>
+{% endif %}
